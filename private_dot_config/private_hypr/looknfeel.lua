@@ -1,3 +1,9 @@
+-- >>> station windows >>>
+-- setting: split
+-- 1.0 = two windows share 50/50 (0.5 meant 25/75)
+hl.config({dwindle={default_split_ratio=1.0}})
+-- <<< station windows <<<
+
 -- Change the default Omarchy look'n'feel.
 
 -- Opt another application in to Omarchy's standard transparency.
@@ -53,30 +59,6 @@
 --     column_width = 0.97,
 --   },
 -- })
-
--- >>> lacquer managed block >>>
--- Written by Lacquer. Safe to hand-edit: Lacquer re-reads this block
--- every time it opens, and only ever rewrites what's between the fences.
-hl.config({
-  cursor = {
-    hide_on_key_press = true,
-    inactive_timeout = 1,
-  },
-
-  decoration = {
-    rounding_power = 1,
-  },
-
-  general = {
-    border_size = 0,
-    gaps_in = 0,
-    gaps_out = 0,
-    gaps_workspaces = 0,
-    layout = "scrolling",
-  },
-})
--- <<< lacquer managed block <<<
-
 -- Animated gradient window border (pink/orange, ported from the Hyper hyperBorder config).
 hl.config({
   general = {
@@ -100,3 +82,78 @@ hl.animation({ leaf = "borderangle", enabled = true, speed = 20, bezier = "linea
 o.transparent_window({ tag = "terminal" }, "1.0 0.96")
 o.transparent_window("(omawrite|1[pP]assword|com\\.onepassword\\.OnePassword|org\\.gnome\\.Nautilus)", "1.0 0.96")
 o.transparent_window({ tag = "transparent" }, "1.0 0.96")
+
+-- >>> lacquer managed block >>>
+-- Written by Lacquer. Safe to hand-edit: Lacquer re-reads this block
+-- every time it opens, and only ever rewrites what's between the fences.
+hl.config({
+  cursor = {
+    inactive_timeout = 1,
+  },
+
+  decoration = {
+    active_opacity = 1,
+    border_part_of_window = false,
+    dim_around = 0,
+    dim_special = 0,
+    fullscreen_opacity = 1,
+    inactive_opacity = 1,
+    rounding = 0,
+    rounding_power = 1,
+  },
+
+  dwindle = {
+    force_split = 0,
+  },
+
+  general = {
+    border_size = 0,
+    float_gaps = 0,
+    gaps_in = 0,
+    gaps_out = 0,
+    gaps_workspaces = 0,
+    layout = "dwindle",
+  },
+
+  group = {
+    groupbar = {
+      font_size = 6,
+      height = 1, -- Hyprland 0.57 minimum is 1
+      indicator_height = 0,
+    },
+  },
+
+  scrolling = {
+    column_width = 0.5,
+  },
+})
+
+hl.curve("lqEmphasis", { type = "bezier", points = { { 0.15, 0.6 }, { 0.1, 1 } } })
+hl.curve("lqEnter", { type = "bezier", points = { { 0.2, 0 }, { 0, 1 } } })
+hl.curve("lqExit", { type = "bezier", points = { { 0.4, 0 }, { 1, 1 } } })
+hl.curve("lqMove", { type = "bezier", points = { { 0.3, 0 }, { 0.1, 1 } } })
+
+hl.animation({ leaf = "border", enabled = true, speed = 6, bezier = "lqMove" })
+hl.animation({ leaf = "fade", enabled = true, speed = 2.6, bezier = "lqExit" })
+hl.animation({ leaf = "layers", enabled = true, speed = 2, bezier = "lqEnter", style = "fade" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 2.8, bezier = "lqMove", style = "slidevert" })
+hl.animation({ leaf = "windows", enabled = true, speed = 2.4, bezier = "lqEnter", style = "popin 90%" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2.8, bezier = "lqMove", style = "slide" })
+
+-- lacquer: the desktop follows the theme
+pcall(function()
+  local home = os.getenv('HOME')
+  if not home then return end
+  local f = io.open(home .. '/.local/state/omarchy/current/theme/colors.toml')
+  if not f then return end
+  local text = f:read('*a')
+  f:close()
+  for line in tostring(text):gmatch('[^\r\n]+') do
+    local hex = line:match('^%s*background%s*=%s*"#(%x%x%x%x%x%x)"')
+    if hex then
+      hl.config({ misc = { background_color = '0xFF' .. hex:upper() } })
+      return
+    end
+  end
+end)
+-- <<< lacquer managed block <<<
