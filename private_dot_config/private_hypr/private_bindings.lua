@@ -36,17 +36,6 @@ hl.unbind("ALT + P")
 o.bind("ALT + P", "Screenshot", "omarchy capture screenshot region")
 -- <<< omacontrol bindings
 
--- fathom: begin
-do
-  local fathom = os.getenv("HOME") .. "/.config/omarchy/plugins/io.github.mtolhuys.fathom/hypr/fathom.lua"
-  local file = io.open(fathom, "r")
-  if file then
-    file:close()
-    pcall(dofile, fathom)
-  end
-end
--- fathom: end
-
 -- Brightness keys: software-dim HDMI-A-1 (Samsung TV, no DDC/CI); other monitors use Omarchy's default.
 do
   local b = os.getenv("HOME") .. "/.local/bin/brightness-display"
@@ -80,3 +69,37 @@ o.bind("ALT + SPACE", "Omarchy menu", { menu = "root" })
 -- Samsung TV input (tv-remote, ~/.config/tv-remote.conf)
 o.bind("CTRL + ALT + X", "TV: switch to Xbox", os.getenv("HOME") .. "/.config/omarchy/plugins/rune.tv-source/tv-remote xbox")
 o.bind("CTRL + ALT + P", "TV: switch back to PC", os.getenv("HOME") .. "/.config/omarchy/plugins/rune.tv-source/tv-remote pc")
+
+-- fathom: begin
+fathom_modifier = "SUPER" -- window switcher on Super+Tab (Alt+Tab back to Omarchy default)
+do
+  local fathom = os.getenv("HOME") .. "/.config/omarchy/plugins/io.github.mtolhuys.fathom/hypr/fathom.lua"
+  local file = io.open(fathom, "r")
+  if file then
+    file:close()
+    pcall(dofile, fathom)
+  end
+end
+-- fathom: end
+
+-- hypertile: begin navigation
+-- Focus and swap across gaps; SUPER+ALT+T chooses a numbered destination.
+require("hypr.hypertile-navigation").bind()
+-- hypertile: end
+
+-- hypertile: begin overlay
+-- Fullscreen layout overlay (browse with arrows, Enter uses and closes).
+o.bind("SUPER + ALT + L", "Layouts overlay", "omarchy-shell shell toggle jmartin.hypertile")
+-- hypertile: end
+
+-- hypertile: begin cycle
+-- Cycle the workspace through every saved layout, then dwindle.
+-- The shell flashes the new layout's name.
+hl.unbind("SUPER + L")
+o.bind("SUPER + L", "Toggle workspace layout", "hypertile-ctl cycle")
+-- hypertile: end
+
+-- hypertile: begin reverse-cycle
+-- Cycle the other way.
+o.bind("SUPER + SHIFT + L", "Toggle workspace layout (back)", "hypertile-ctl cycle --reverse")
+-- hypertile: end
