@@ -1,12 +1,10 @@
--- ALT + arrows move the active window.
---   ALT + LEFT / RIGHT  tiled: swap with the window on that side
+-- SUPER + arrows move the active window.
+--   SUPER + LEFT / RIGHT  tiled: swap with the window on that side
 --                       floating: snap to the left / right half of the screen
---   ALT + UP            maximize
---   ALT + DOWN          leave maximized, and make a tiled window floating
+--   SUPER + UP          maximize
+--   SUPER + DOWN         leave maximized, and make a tiled window floating
 --
--- Any earlier ALT + arrow binding is cleared first (o.rebind unbinds).
--- Note: these are global, so apps no longer see ALT + LEFT / RIGHT
--- (for example Back / Forward in a browser).
+-- Replaces snap.lua's SUPER + arrows (o.rebind unbinds). ALT + arrows are left to apps again.
 
 local snap = require("hypr.snap")
 
@@ -43,7 +41,7 @@ local function to_floating()
   end
 end
 
-o.rebind("ALT + LEFT", "Window: swap left / snap left half", side("l", "left"))
-o.rebind("ALT + RIGHT", "Window: swap right / snap right half", side("r", "right"))
-o.rebind("ALT + UP", "Window: maximize", maximize)
-o.rebind("ALT + DOWN", "Window: unmaximize and float", to_floating)
+o.rebind("SUPER + LEFT", "Window: swap left / snap left half", side("l", "left"))
+o.rebind("SUPER + RIGHT", "Window: swap right / snap right half", side("r", "right"))
+o.rebind("SUPER + UP", "Window: maximize", maximize)
+o.rebind("SUPER + DOWN", "Window: unmaximize and float", to_floating)

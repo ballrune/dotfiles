@@ -24,7 +24,7 @@ require("hypr.input")
 require("hypr.bindings")
 require("hypr.hypertile-layouts")
 require("hypr.snap") -- Windows-style snapping (drag to edges, SUPER+arrows)
-require("hypr.alt-window") -- ALT+arrows: move/snap left-right, maximize, float
+require("hypr.alt-window") -- SUPER+arrows: move/snap left-right, maximize, float
 require("hypr.desktop") -- SUPER+D show desktop
 -- require("hypr.maximize-new") -- new windows open maximized (not dialogs/popups)
 -- require("hypr.no-workspaces") -- one desktop per screen, workspace keys off
