@@ -103,3 +103,6 @@ o.bind("SUPER + L", "Toggle workspace layout", "hypertile-ctl cycle")
 -- Cycle the other way.
 o.bind("SUPER + SHIFT + L", "Toggle workspace layout (back)", "hypertile-ctl cycle --reverse")
 -- hypertile: end
+
+-- ALT + ENTER: maximize / restore the active window (instead of the app's own fullscreen)
+o.rebind("ALT + RETURN", "Toggle maximize window", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
